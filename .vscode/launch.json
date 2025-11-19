@@ -1,0 +1,112 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug ingest gin",
+            "type": "go",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/cmd/ingest/main.go",
+
+            "env": {
+                "GIN_MODE": "debug",
+                // "PORT": "8080",
+                "API_KEY": "TEST_API_KEY",
+                "ENV": "local",
+                "KAFKA_BROKERS": "localhost:9093",
+                "KAFKA_TOPIC_EVENTS": "telemetry.events",
+                "KAFKA_TOPIC_COMMAND": "control.commands",
+                "POSTGRES_DSN": "postgres://pguser:pgpass@localhost:5435/telemetry?sslmode=disable",
+                "REDIS_ADDR": "redis:6379",
+                "API_PORT": ":8099"
+            },
+
+            "cwd": "${workspaceFolder}",
+
+            "showLog": true
+        },
+        {
+            "name": "Debug readmodel gin",
+            "type": "go",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/cmd/readmodel/main.go",
+
+            "env": {
+                "GIN_MODE": "debug",
+                // "PORT": "8080",
+                "API_KEY": "TEST_API_KEY",
+                "ENV": "local",
+                "KAFKA_BROKERS": "localhost:9093",
+                "KAFKA_TOPIC_EVENTS": "telemetry.events",
+                "KAFKA_TOPIC_COMMAND": "control.commands",
+                "POSTGRES_DSN": "postgres://pguser:pgpass@localhost:5435/telemetry?sslmode=disable",
+                "REDIS_ADDR": "redis:6379",
+                "API_PORT": ":8099"
+            },
+
+            "cwd": "${workspaceFolder}",
+
+            "showLog": true
+        },
+        {
+            "name": "Debug policy gin",
+            "type": "go",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/cmd/policy/main.go",
+            "env": {
+                "GIN_MODE": "debug",
+                // "PORT": "8080",
+                "API_KEY": "TEST_API_KEY",
+                "ENV": "local",
+                "KAFKA_BROKERS": "localhost:9093",
+                "KAFKA_TOPIC_EVENTS": "telemetry.events",
+                "KAFKA_TOPIC_COMMAND": "control.commands",
+                "POSTGRES_DSN": "postgres://pguser:pgpass@localhost:5435/telemetry?sslmode=disable",
+                "REDIS_ADDR": "localhost:6379",
+                "API_PORT": ":8099"
+            },
+
+            "cwd": "${workspaceFolder}",
+
+            "showLog": true
+        },
+        {
+            "name": "Debug Superviser gin",
+            "type": "go",
+            "request": "launch",
+
+            "program": "${workspaceFolder}/cmd/supervisor/main.go",
+            "env": {
+                "GIN_MODE": "debug",
+                // "PORT": "8080",
+                "API_KEY": "TEST_API_KEY",
+                "ENV": "local",
+                "KAFKA_BROKERS": "localhost:9093",
+                "KAFKA_TOPIC_EVENTS": "telemetry.events",
+                "KAFKA_TOPIC_COMMAND": "control.commands",
+                "POSTGRES_DSN": "postgres://pguser:pgpass@localhost:5435/telemetry?sslmode=disable",
+                "REDIS_ADDR": "localhost:6379",
+                "API_PORT": ":8099"
+            },
+
+            "cwd": "${workspaceFolder}",
+
+            "showLog": true
+        },
+        {
+            "name": "Debug with Build",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+
+            "program": "${workspaceFolder}",
+            "buildFlags": "-tags=debug",
+            "env": {
+                "GIN_MODE": "debug"
+            },
+            "cwd": "${workspaceFolder}"
+        }
+    ]
+}

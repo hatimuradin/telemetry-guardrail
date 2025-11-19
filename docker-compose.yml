@@ -1,0 +1,152 @@
+version: "3.8"
+
+services:
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.1
+    container_name: zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.1
+    container_name: kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+      - "9093:9093"
+    restart: always
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_LISTENERS: PLAINTEXT://0.0.0.0:9092,PLAINTEXT_HOST://0.0.0.0:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,PLAINTEXT_HOST://localhost:9093
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: PLAINTEXT:PLAINTEXT,PLAINTEXT_HOST:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+
+  redpanda-console:
+    image: docker.redpanda.com/redpandadata/console:latest
+    container_name: redpanda
+    depends_on:
+      - kafka
+    ports:
+      - "9080:8080"
+    restart: always
+    environment:
+      KAFKA_BROKERS: kafka:9092
+
+  postgres:
+    build:
+      context: ./deploy/postgres
+      dockerfile: Dockerfile
+    container_name: postgres
+    environment:
+      POSTGRES_USER: pguser
+      POSTGRES_PASSWORD: pgpass
+      POSTGRES_DB: telemetry
+    ports:
+      - "5435:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    container_name: redis
+    image: redis:latest
+    ports: ["6379:6379"]
+    
+  ingest:
+    build:
+      context: .       # project root
+      dockerfile: internal/ingest/Dockerfile
+    container_name: ingest
+    depends_on: [kafka, postgres, redis]
+    ports: ["8090:8090"]
+    environment:
+      - ENV=prod
+      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_TOPIC_EVENTS=telemetry.events
+      - KAFKA_TOPIC_COMMAND=control.commands
+      - POSTGRES_DSN=postgres://pguser:pgpass@postgres:5432/telemetry?sslmode=disable
+      - REDIS_ADDR=redis:6379
+      - API_KEY=TEST_API_KEY
+      - API_PORT=:8090
+
+  
+  readmodel:
+    build:
+      context: .       # project root
+      dockerfile: internal/readmodel/Dockerfile
+    container_name: readmodel
+    depends_on: [kafka, postgres, redis]
+    ports: ["8091:8091"]
+    environment:
+      - ENV=prod
+      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_TOPIC_EVENTS=telemetry.events
+      - KAFKA_TOPIC_COMMAND=control.commands
+      - POSTGRES_DSN=postgres://pguser:pgpass@postgres:5432/telemetry?sslmode=disable
+      - REDIS_ADDR=redis:6379
+      - API_KEY=TEST_API_KEY
+      - API_PORT=:8091
+  
+  policy:
+    build:
+      context: .       # project root
+      dockerfile: internal/policy/Dockerfile
+    container_name: policy
+    depends_on: [kafka, postgres, redis]
+    ports: ["8092:8092"]
+    environment:
+      - ENV=prod
+      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_TOPIC_EVENTS=telemetry.events
+      - KAFKA_TOPIC_COMMAND=control.commands
+      - POSTGRES_DSN=postgres://pguser:pgpass@postgres:5432/telemetry?sslmode=disable
+      - REDIS_ADDR=redis:6379
+      - API_KEY=TEST_API_KEY
+      - API_PORT=:8092
+  
+  supervisor:
+    build:
+      context: .       # project root
+      dockerfile: internal/superviser/Dockerfile
+    container_name: superviser
+    depends_on: [kafka, postgres]
+    ports: ["8093:8093"]
+    environment:
+      - ENV=prod
+      - KAFKA_BROKERS=kafka:9092
+      - KAFKA_TOPIC_EVENTS=telemetry.events
+      - KAFKA_TOPIC_COMMAND=control.commands
+      - POSTGRES_DSN=postgres://pguser:pgpass@postgres:5432/telemetry?sslmode=disable
+      - REDIS_ADDR=redis:6379
+      - API_KEY=TEST_API_KEY
+      - API_PORT=:8093
+      
+  mock-service:
+    container_name: mock-service
+    build:
+      context: .       # project root
+      dockerfile: internal/mock-service/Dockerfile
+    ports:
+      - "8094:8094"
+    environment:
+      - ENV=prod
+      - API_PORT=8094
+
+  nginx:
+    build:
+      context: ./deploy/nginx
+      dockerfile: Dockerfile
+    image: nginx:latest
+    container_name: nginx
+    depends_on: [ingest, readmodel] 
+    ports:
+      - "8080:80"  # all external API traffic on 8080
+
+volumes:
+  pgdata:

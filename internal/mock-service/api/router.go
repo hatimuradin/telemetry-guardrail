@@ -1,0 +1,14 @@
+package api
+
+import "github.com/gin-gonic/gin"
+
+type Handler struct{}
+
+func SetupRouter(h *Handler) *gin.Engine {
+	r := gin.Default()
+
+	r.GET("/healthz", func(c *gin.Context) {
+		c.JSON(200, gin.H{"status": "ok"})
+	})
+	return r
+}

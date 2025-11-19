@@ -1,0 +1,422 @@
+[
+  {
+    "event_id": "d6136ff8-26d3-4299-8cfc-0a80c5ade584",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:00+00:00",
+    "metrics": {
+      "p95_ms": 846.48,
+      "err_rate": 0.17239,
+      "rps": 424
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "80d51816-79a1-4323-b86c-f065fb7db303",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:01+00:00",
+    "metrics": {
+      "p95_ms": 877.26,
+      "err_rate": 0.09269,
+      "rps": 437
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "2dc49251-037c-40ed-b6d8-5acb8ca44704",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:02+00:00",
+    "metrics": {
+      "p95_ms": 855.83,
+      "err_rate": 0.07573,
+      "rps": 310
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "1ad8d507-eb6b-45f9-b867-220683935ce0",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:03+00:00",
+    "metrics": {
+      "p95_ms": 604.12,
+      "err_rate": 0.15713,
+      "rps": 322
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "b2bddb8c-3fc4-4c12-8a02-5948c152c95b",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:04+00:00",
+    "metrics": {
+      "p95_ms": 606.82,
+      "err_rate": 0.08926,
+      "rps": 407
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "adc1edee-a6b8-4422-988e-66704c363f81",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:05+00:00",
+    "metrics": {
+      "p95_ms": 756.98,
+      "err_rate": 0.09621,
+      "rps": 396
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "af5f9064-7f49-4908-b7ff-7c024b69054d",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:06+00:00",
+    "metrics": {
+      "p95_ms": 809.63,
+      "err_rate": 0.06257,
+      "rps": 416
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "48e4be29-6867-43f1-9151-4e1e00f48d43",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:07+00:00",
+    "metrics": {
+      "p95_ms": 651.1,
+      "err_rate": 0.09976,
+      "rps": 457
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "aad9c7b0-450d-4d2d-9a4a-897fe3cbd5a7",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:08+00:00",
+    "metrics": {
+      "p95_ms": 739.49,
+      "err_rate": 0.19232,
+      "rps": 313
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "3959898a-87ff-457d-b28e-d2c6bb611550",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:09+00:00",
+    "metrics": {
+      "p95_ms": 855.62,
+      "err_rate": 0.15241,
+      "rps": 472
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "3923665f-60cf-42e4-bcde-41942b7d30e6",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:10+00:00",
+    "metrics": {
+      "p95_ms": 860.22,
+      "err_rate": 0.15092,
+      "rps": 346
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "47a4428e-5ccf-40ae-a95c-c0e548a600b1",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:11+00:00",
+    "metrics": {
+      "p95_ms": 892.98,
+      "err_rate": 0.07394,
+      "rps": 363
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "321e74bf-54d0-4dda-b13e-627dd3da941f",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:12+00:00",
+    "metrics": {
+      "p95_ms": 659.66,
+      "err_rate": 0.19535,
+      "rps": 412
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "9986acc5-512e-4d47-b818-174d72ec236a",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:13+00:00",
+    "metrics": {
+      "p95_ms": 674.22,
+      "err_rate": 0.13412,
+      "rps": 366
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "8cdf9235-ed8f-4f75-9e55-8dc3722130a1",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:14+00:00",
+    "metrics": {
+      "p95_ms": 647.1,
+      "err_rate": 0.10855,
+      "rps": 370
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "cebcec11-d273-484f-8083-0d271c2e58c6",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:15+00:00",
+    "metrics": {
+      "p95_ms": 898.8,
+      "err_rate": 0.197,
+      "rps": 355
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "05bbce83-dd45-4089-a8b6-ea132fad343a",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:16+00:00",
+    "metrics": {
+      "p95_ms": 677.3,
+      "err_rate": 0.1142,
+      "rps": 499
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "8b19bf32-0afd-49c3-bb94-2db33592f527",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:17+00:00",
+    "metrics": {
+      "p95_ms": 884.73,
+      "err_rate": 0.09158,
+      "rps": 368
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "3d8eb620-ad65-462f-8608-43b3d1a6d08c",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:18+00:00",
+    "metrics": {
+      "p95_ms": 641.18,
+      "err_rate": 0.16218,
+      "rps": 404
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "867f7709-b2be-4579-a829-3a8ae619e863",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:19+00:00",
+    "metrics": {
+      "p95_ms": 672.11,
+      "err_rate": 0.08138,
+      "rps": 494
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "a975b5b9-e953-477d-aa65-c9408ae5d0e8",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:20+00:00",
+    "metrics": {
+      "p95_ms": 762.67,
+      "err_rate": 0.08895,
+      "rps": 327
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "0fb796ba-4ddf-45c1-bb72-2fdc7785dbc8",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:21+00:00",
+    "metrics": {
+      "p95_ms": 692.7,
+      "err_rate": 0.15872,
+      "rps": 404
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "a90c146b-8f14-4202-8bec-e713bd266206",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:22+00:00",
+    "metrics": {
+      "p95_ms": 898.71,
+      "err_rate": 0.19661,
+      "rps": 329
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "9631dab2-073b-4bbb-b675-7beaaf3037cd",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:23+00:00",
+    "metrics": {
+      "p95_ms": 620.34,
+      "err_rate": 0.13461,
+      "rps": 443
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "e90c3570-5dc4-4852-adf6-18602636eeb1",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:24+00:00",
+    "metrics": {
+      "p95_ms": 851.86,
+      "err_rate": 0.08037,
+      "rps": 305
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "7fa4a6cd-3c94-4954-a076-c16707e47616",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:25+00:00",
+    "metrics": {
+      "p95_ms": 888.36,
+      "err_rate": 0.10247,
+      "rps": 449
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "340a796a-9393-494b-b6b3-5308f58bd981",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:26+00:00",
+    "metrics": {
+      "p95_ms": 833.73,
+      "err_rate": 0.07495,
+      "rps": 336
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v41"
+    }
+  },
+  {
+    "event_id": "720a6245-0e88-4547-8178-c8741d447413",
+    "service_id": "orders-api",
+    "ts": "2025-01-01T12:00:27+00:00",
+    "metrics": {
+      "p95_ms": 770.11,
+      "err_rate": 0.09233,
+      "rps": 346
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  },
+  {
+    "event_id": "09f3a182-53a7-4206-9050-e74cfa97cdeb",
+    "service_id": "checkout-api",
+    "ts": "2025-01-01T12:00:28+00:00",
+    "metrics": {
+      "p95_ms": 623.84,
+      "err_rate": 0.16918,
+      "rps": 326
+    },
+    "tags": {
+      "region": "us-east-1",
+      "version": "v42"
+    }
+  },
+  {
+    "event_id": "bb0ad6c8-bfd8-431c-a1ef-b146c13f0626",
+    "service_id": "billing-api",
+    "ts": "2025-01-01T12:00:29+00:00",
+    "metrics": {
+      "p95_ms": 794.87,
+      "err_rate": 0.08576,
+      "rps": 377
+    },
+    "tags": {
+      "region": "eu-central-1",
+      "version": "v43"
+    }
+  }
+]

@@ -1,0 +1,194 @@
+{
+	"info": {
+		"_postman_id": "670d8726-f984-4e84-8aa8-23aafbe14884",
+		"name": "barnabus",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "5202931"
+	},
+	"item": [
+		{
+			"name": "events",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "TEST_API_KEY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "[\r\n  {\r\n    \"event_id\": \"d6136ff8-26d3-4299-8cfc-0a80c5ade584\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:00+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 846.48,\r\n      \"err_rate\": 0.17239,\r\n      \"rps\": 424\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"80d51816-79a1-4323-b86c-f065fb7db303\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:01+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 877.26,\r\n      \"err_rate\": 0.09269,\r\n      \"rps\": 437\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"2dc49251-037c-40ed-b6d8-5acb8ca44704\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:02+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 855.83,\r\n      \"err_rate\": 0.07573,\r\n      \"rps\": 310\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"1ad8d507-eb6b-45f9-b867-220683935ce0\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:03+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 604.12,\r\n      \"err_rate\": 0.15713,\r\n      \"rps\": 322\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"b2bddb8c-3fc4-4c12-8a02-5948c152c95b\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:04+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 606.82,\r\n      \"err_rate\": 0.08926,\r\n      \"rps\": 407\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"adc1edee-a6b8-4422-988e-66704c363f81\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:05+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 756.98,\r\n      \"err_rate\": 0.09621,\r\n      \"rps\": 396\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"af5f9064-7f49-4908-b7ff-7c024b69054d\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:06+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 809.63,\r\n      \"err_rate\": 0.06257,\r\n      \"rps\": 416\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"48e4be29-6867-43f1-9151-4e1e00f48d43\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:07+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 651.1,\r\n      \"err_rate\": 0.09976,\r\n      \"rps\": 457\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"aad9c7b0-450d-4d2d-9a4a-897fe3cbd5a7\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:08+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 739.49,\r\n      \"err_rate\": 0.19232,\r\n      \"rps\": 313\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"3959898a-87ff-457d-b28e-d2c6bb611550\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:09+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 855.62,\r\n      \"err_rate\": 0.15241,\r\n      \"rps\": 472\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"3923665f-60cf-42e4-bcde-41942b7d30e6\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:10+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 860.22,\r\n      \"err_rate\": 0.15092,\r\n      \"rps\": 346\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"47a4428e-5ccf-40ae-a95c-c0e548a600b1\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:11+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 892.98,\r\n      \"err_rate\": 0.07394,\r\n      \"rps\": 363\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"321e74bf-54d0-4dda-b13e-627dd3da941f\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:12+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 659.66,\r\n      \"err_rate\": 0.19535,\r\n      \"rps\": 412\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"9986acc5-512e-4d47-b818-174d72ec236a\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:13+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 674.22,\r\n      \"err_rate\": 0.13412,\r\n      \"rps\": 366\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"8cdf9235-ed8f-4f75-9e55-8dc3722130a1\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:14+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 647.1,\r\n      \"err_rate\": 0.10855,\r\n      \"rps\": 370\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"cebcec11-d273-484f-8083-0d271c2e58c6\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:15+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 898.8,\r\n      \"err_rate\": 0.197,\r\n      \"rps\": 355\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"05bbce83-dd45-4089-a8b6-ea132fad343a\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:16+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 677.3,\r\n      \"err_rate\": 0.1142,\r\n      \"rps\": 499\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"8b19bf32-0afd-49c3-bb94-2db33592f527\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:17+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 884.73,\r\n      \"err_rate\": 0.09158,\r\n      \"rps\": 368\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"3d8eb620-ad65-462f-8608-43b3d1a6d08c\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:18+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 641.18,\r\n      \"err_rate\": 0.16218,\r\n      \"rps\": 404\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"867f7709-b2be-4579-a829-3a8ae619e863\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:19+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 672.11,\r\n      \"err_rate\": 0.08138,\r\n      \"rps\": 494\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"a975b5b9-e953-477d-aa65-c9408ae5d0e8\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:20+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 762.67,\r\n      \"err_rate\": 0.08895,\r\n      \"rps\": 327\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"0fb796ba-4ddf-45c1-bb72-2fdc7785dbc8\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:21+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 692.7,\r\n      \"err_rate\": 0.15872,\r\n      \"rps\": 404\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"a90c146b-8f14-4202-8bec-e713bd266206\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:22+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 898.71,\r\n      \"err_rate\": 0.19661,\r\n      \"rps\": 329\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"9631dab2-073b-4bbb-b675-7beaaf3037cd\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:23+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 620.34,\r\n      \"err_rate\": 0.13461,\r\n      \"rps\": 443\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"e90c3570-5dc4-4852-adf6-18602636eeb1\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:24+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 851.86,\r\n      \"err_rate\": 0.08037,\r\n      \"rps\": 305\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"7fa4a6cd-3c94-4954-a076-c16707e47616\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:25+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 888.36,\r\n      \"err_rate\": 0.10247,\r\n      \"rps\": 449\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"340a796a-9393-494b-b6b3-5308f58bd981\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:26+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 833.73,\r\n      \"err_rate\": 0.07495,\r\n      \"rps\": 336\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v41\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"720a6245-0e88-4547-8178-c8741d447413\",\r\n    \"service_id\": \"orders-api\",\r\n    \"ts\": \"2025-01-01T12:00:27+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 770.11,\r\n      \"err_rate\": 0.09233,\r\n      \"rps\": 346\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"09f3a182-53a7-4206-9050-e74cfa97cdeb\",\r\n    \"service_id\": \"checkout-api\",\r\n    \"ts\": \"2025-01-01T12:00:28+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 623.84,\r\n      \"err_rate\": 0.16918,\r\n      \"rps\": 326\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"us-east-1\",\r\n      \"version\": \"v42\"\r\n    }\r\n  },\r\n  {\r\n    \"event_id\": \"bb0ad6c8-bfd8-431c-a1ef-b146c13f0626\",\r\n    \"service_id\": \"billing-api\",\r\n    \"ts\": \"2025-01-01T12:00:29+00:00\",\r\n    \"metrics\": {\r\n      \"p95_ms\": 794.87,\r\n      \"err_rate\": 0.08576,\r\n      \"rps\": 377\r\n    },\r\n    \"tags\": {\r\n      \"region\": \"eu-central-1\",\r\n      \"version\": \"v43\"\r\n    }\r\n  }\r\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{baseURL}}/events",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"events"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "pause command",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "TEST_API_KEY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"service_id\":\"orders-api\", \r\n    \"reason\":\"admin-interaction\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/commands/pause",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"commands",
+						"pause"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "resume command",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "TEST_API_KEY",
+						"type": "text"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "localhost:8080/command/resume",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"command",
+						"resume"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "services list",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "TEST_API_KEY",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/services?limit=20",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"services"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "20"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "services detail",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "TEST_API_KEY",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/services/svc-27",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"services",
+						"svc-27"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "hot services",
+			"request": {
+				"method": "GET",
+				"header": [
+					{
+						"key": "x-api-key",
+						"value": "TEST_API_KEY",
+						"type": "text"
+					}
+				],
+				"url": {
+					"raw": "{{baseURL}}/stats/hot",
+					"host": [
+						"{{baseURL}}"
+					],
+					"path": [
+						"stats",
+						"hot"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"variable": [
+		{
+			"key": "baseURL",
+			"value": "",
+			"type": "default"
+		}
+	]
+}

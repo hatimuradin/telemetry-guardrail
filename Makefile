@@ -1,14 +1,19 @@
-.PHONY: up down seed logs
+.PHONY: up build upbuild down seed logs
 
 up:
+	docker-compose up -d
+
+build:
+	docker-compose build
+
+upbuild:
 	docker-compose up --build -d
 
 down:
 	docker-compose down
 
-seed: # seed DB tables and optionally seed services
-	# wait for postgres to be ready, then run SQL scripts
-	./scripts/wait-for-it.sh postgres:5435 -- bash -c "psql $${PG_DSN} -f /seed/seed_services.sql"
+seed:
+	python3 generate_samples.py
 
 logs:
 	docker-compose logs -f

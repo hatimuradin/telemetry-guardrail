@@ -1,6 +1,7 @@
 package api
 
 import (
+	"log"
 	"net/http"
 	"strconv"
 	"telemetry/internal/readmodel/domain"
@@ -77,5 +78,6 @@ func (h *Handler) GetHotServices(c *gin.Context) {
 		return
 	}
 
+	log.Printf("Hot services: %v", hot)
 	c.JSON(http.StatusOK, hot)
 }

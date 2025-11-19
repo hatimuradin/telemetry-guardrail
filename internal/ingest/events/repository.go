@@ -23,9 +23,10 @@ func NewPostgresRepo(db *storage.PostgresRepo) *PostgresRepo {
 // Save persists the event
 func (r *PostgresRepo) Save(evt *TelemetryEvent) error {
 	_, err := r.db.DB.Exec(context.Background(),
-		`INSERT INTO events (service_id, payload, created_at)
-		 VALUES ($1, $2, $3)
+		`INSERT INTO events (event_id, service_id, payload, created_at)
+		 VALUES ($1, $2, $3, $4)
 		 ON CONFLICT (event_id) DO NOTHING`,
+		evt.EventID,
 		evt.ServiceID,
 		evt,
 		evt.TS,

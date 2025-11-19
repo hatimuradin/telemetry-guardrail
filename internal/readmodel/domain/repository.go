@@ -45,17 +45,79 @@ type ServiceFilters struct {
 }
 
 func (r *PostgresRepo) UpdateServiceState(evt *TelemetryEvent) error {
-	_, err := r.db.DB.Exec(context.Background(),
-		`INSERT INTO services (service_id, ts, p95_ms, err_rate, rps, region, version)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
-     ON CONFLICT (service_id) 
-     DO UPDATE SET
-        ts = EXCLUDED.ts,
-        p95_ms = EXCLUDED.p95_ms,
-        err_rate = EXCLUDED.err_rate,
-        rps = EXCLUDED.rps,
-        region = EXCLUDED.region,
-        version = EXCLUDED.version`,
+	ctx := context.Background()
+
+	_, err := r.db.DB.Exec(ctx,
+		`INSERT INTO events (event_id, service_id, payload, created_at)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (event_id) DO NOTHING`,
+		evt.EventID,
+		evt.ServiceID,
+		evt,
+		evt.TS,
+	)
+	if err != nil {
+		log.Printf("insert event error: %v", err)
+		return err
+	}
+
+	windows := []int{5, 10, 15} // number of latest events to consider
+	type Agg struct {
+		P95MS   float64
+		ErrRate float64
+		RPS     float64
+	}
+	agg := make(map[int]Agg)
+
+	for _, n := range windows {
+		row := r.db.DB.QueryRow(ctx, fmt.Sprintf(`
+			SELECT 
+				AVG((payload->'metrics'->>'p95_ms')::numeric) AS avg_p95,
+				AVG((payload->'metrics'->>'err_rate')::numeric) AS avg_err,
+				AVG((payload->'metrics'->>'rps')::numeric) AS avg_rps
+			FROM (
+				SELECT payload
+				FROM events
+				WHERE service_id = $1
+				ORDER BY created_at DESC
+				LIMIT %d
+			) sub
+		`, n), evt.ServiceID)
+
+		var a Agg
+		if err := row.Scan(&a.P95MS, &a.ErrRate, &a.RPS); err != nil {
+			log.Printf("aggregate %d error: %v", n, err)
+			continue
+		}
+		agg[n] = a
+	}
+
+	_, err = r.db.DB.Exec(ctx,
+		`INSERT INTO services (
+			service_id, ts, p95_ms, err_rate, rps, region, version,
+			p95_ms_5, p95_ms_10, p95_ms_15,
+			err_rate_5, err_rate_10, err_rate_15,
+			rps_5, rps_10, rps_15
+		) VALUES ($1,$2,$3,$4,$5,$6,$7,
+		          $8,$9,$10,
+		          $11,$12,$13,
+		          $14,$15,$16)
+		ON CONFLICT (service_id, ts) DO UPDATE SET
+			ts = EXCLUDED.ts,
+			p95_ms = EXCLUDED.p95_ms,
+			err_rate = EXCLUDED.err_rate,
+			rps = EXCLUDED.rps,
+			region = EXCLUDED.region,
+			version = EXCLUDED.version,
+			p95_ms_5 = EXCLUDED.p95_ms_5,
+			p95_ms_10 = EXCLUDED.p95_ms_10,
+			p95_ms_15 = EXCLUDED.p95_ms_15,
+			err_rate_5 = EXCLUDED.err_rate_5,
+			err_rate_10 = EXCLUDED.err_rate_10,
+			err_rate_15 = EXCLUDED.err_rate_15,
+			rps_5 = EXCLUDED.rps_5,
+			rps_10 = EXCLUDED.rps_10,
+			rps_15 = EXCLUDED.rps_15`,
 		evt.ServiceID,
 		evt.TS,
 		evt.Metrics.P95MS,
@@ -63,11 +125,14 @@ func (r *PostgresRepo) UpdateServiceState(evt *TelemetryEvent) error {
 		evt.Metrics.RPS,
 		evt.Tags.Region,
 		evt.Tags.Version,
+		agg[5].P95MS, agg[10].P95MS, agg[15].P95MS,
+		agg[5].ErrRate, agg[10].ErrRate, agg[15].ErrRate,
+		agg[5].RPS, agg[10].RPS, agg[15].RPS,
 	)
-
 	if err != nil {
-		log.Printf("postgres insert error: %v", err)
+		log.Printf("postgres update error: %v", err)
 	}
+
 	return err
 }
 

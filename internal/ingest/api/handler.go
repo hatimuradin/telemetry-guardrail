@@ -59,9 +59,6 @@ func (h *Handler) PostEvents(c *gin.Context) {
 	})
 }
 
-// ------------------------
-// POST /commands/pause
-// ------------------------
 type PauseRequest struct {
 	ServiceID string `json:"service_id"`
 	Reason    string `json:"reason"`
@@ -92,15 +89,11 @@ func (h *Handler) Pause(c *gin.Context) {
 
 	data, _ := json.Marshal(cmd)
 
-	// key = service_id for ordering
 	h.Producer.Publish("control.commands", req.ServiceID, data)
 
 	c.JSON(http.StatusOK, gin.H{"status": "pause command published"})
 }
 
-// ------------------------
-// POST /commands/resume
-// ------------------------
 type ResumeRequest struct {
 	ServiceID string `json:"service_id"`
 }
@@ -129,7 +122,6 @@ func (h *Handler) Resume(c *gin.Context) {
 
 	data, _ := json.Marshal(cmd)
 
-	// key = service_id to ensure ordering: PAUSE and RESUME aren't reordered
 	h.Producer.Publish("control.commands", req.ServiceID, data)
 
 	c.JSON(http.StatusOK, gin.H{"status": "resume command published"})

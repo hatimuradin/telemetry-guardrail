@@ -2,6 +2,9 @@ package events
 
 import (
 	"context"
+	"crypto/sha256"
+	"encoding/hex"
+	"encoding/json"
 	"log"
 	"time"
 
@@ -39,8 +42,18 @@ func (c *Consumer) Start(ctx context.Context) {
 			continue
 		}
 
+		evt.EventID = DigestEvent(*evt)
 		if err := c.repo.Save(evt); err != nil {
 			log.Printf("save event error: %v", err)
 		}
 	}
+}
+
+func DigestEvent(evt TelemetryEvent) string {
+	h := sha256.New()
+	h.Write([]byte(evt.ServiceID))
+	h.Write([]byte(evt.TS.String()))
+	b, _ := json.Marshal(evt.Metrics)
+	h.Write(b)
+	return hex.EncodeToString(h.Sum(nil))
 }
